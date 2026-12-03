@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-Column Proofs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm classroom worksheet, encouraging, clear
+   IDEA: a geometry notebook page on graph paper, cards you slide into a proof table
+   PICTURE: the live proof table beside a drawn diagram with color-coded angles
+   COLOUR/TYPE: graph-paper white, ink navy, teal action, angle colors; Lexend
+   LAYOUT: controls strip, then diagram + givens left, proof table right, card bank below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fb,#10161d);--paper:light-dark(#ffffff,#18212b);--grid:light-dark(#e3eaf1,#223040);
+--ink:light-dark(#14263b,#e6edf5);--mute:light-dark(#5b6b7d,#93a3b5);--line:light-dark(#c9d4df,#33455a);
+--teal:light-dark(#0b7a75,#3cc4bc);--teal-ink:light-dark(#fff,#062c2a);--good:light-dark(#1e8a4c,#5fd08f);--bad:light-dark(#c2362f,#ff7a70);
+--goodbg:light-dark(#e6f6ec,#14301f);--badbg:light-dark(#fdeceb,#3a1a18);--lock:light-dark(#eef2f6,#1f2a36);
+--a1:#e0533d;--a2:#2f7fd8;--a3:#e3a21a;--a4:#8b4fc9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 10px;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button.done::after{content:" ✓";color:var(--good)}
+.seg button[aria-pressed=true].done::after{color:inherit}
+.btn.go{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:600}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mute);margin-right:4px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.card h2{font-size:18px;margin:0 0 8px}
+.prompt{font-size:17px;margin:0 0 10px;background:var(--paper);padding:6px 8px;border-radius:8px}
+.prompt b{color:var(--teal)}
+svg.dia{width:100%;height:auto;display:block;background:var(--paper);border-radius:10px}
+.modehelp{font-size:14px;color:var(--mute);margin:8px 0 0;background:var(--paper);padding:4px 8px;border-radius:8px}
+table.proof{width:100%;border-collapse:collapse;background:var(--paper);table-layout:fixed}
+.proof th:first-child{width:38px}.proof th:nth-child(2){width:57%}
+.proof th{text-align:left;font-size:14px;background:var(--lock);padding:8px;border:1.5px solid var(--line)}
+.proof td{border:1.5px solid var(--line);padding:4px;vertical-align:top}
+.proof td.n{text-align:center;color:var(--mute);font-weight:600;padding-top:14px}
+.slot{min-height:48px;border:2px dashed var(--line);border-radius:8px;padding:8px 10px;display:flex;align-items:center;font-size:15px;cursor:pointer;transition:background .15s}
+.slot.filled{border-style:solid;border-color:transparent;background:light-dark(#eaf4fb,#1d3346)}
+.slot.locked{border:0;background:transparent;color:var(--ink);cursor:default;font-weight:600}
+.slot.hot{background:light-dark(#d8f1ef,#123b39);border-color:var(--teal)}
+tr.ok td{background:var(--goodbg)}tr.no td{background:var(--badbg)}
+.why{font-size:13px;color:var(--bad);margin:2px 4px 4px}
+.bank{margin-top:16px}
+.bank h3{font-size:15px;margin:10px 0 6px;color:var(--mute);font-weight:600}
+.pile{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:10px;background:var(--paper);border:1.5px dashed var(--line)}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 0 var(--line)}
+.chip.st{border-color:var(--a2)}.chip.rs{border-color:var(--teal)}
+.chip.sel{outline:3px solid var(--a3);outline-offset:1px}
+.ghost{position:fixed;pointer-events:none;z-index:9;opacity:.9;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-weight:600;display:none}
+.msg.good{display:block;background:var(--goodbg);color:var(--good)}.msg.bad{display:block;background:var(--badbg);color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tip{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.proof th:first-child{width:28px}.proof th:nth-child(2){width:55%}.slot,.chip{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Two-Column Proofs: Angles &amp; Parallel Lines</h1>
+<p class="sub">Drag (or tap) each statement and reason into the proof. Steps can go in any order that still makes sense.</p>
+</header>
+<div class="wrap">
+<div class="bar"><span class="lbl">Set</span><div class="seg" id="sets"></div></div>
+<div class="bar"><span class="lbl">Proof</span><div class="seg" id="nums"></div><span class="lbl" style="margin-left:8px">Mode</span><div class="seg" id="modes"></div></div>
+<div class="grid">
+<div class="card"><h2 id="ptitle"></h2><p class="prompt" id="prompt"></p><div id="dia"></div><p class="modehelp" id="mhelp"></p></div>
+<div>
+<table class="proof"><thead><tr><th>#</th><th>Statement</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="msg" id="msg"></div>
+<div class="acts"><button class="btn go" id="check">Check proof</button><button class="btn" id="reset">Start over</button><button class="btn" id="next">Next proof →</button></div>
+<div class="bank"><h3>Statements</h3><div class="pile" id="pst" data-pile="s"></div><h3>Reasons</h3><div class="pile" id="prs" data-pile="r"></div></div>
+<p class="tip">Tip: tap a card, then tap a box. Tap a filled box to send its card back.</p>
+</div></div></div>
+<script>
+{
+const G='Given',VA='Vertical Angles Theorem',LP='Linear Pair Postulate',DS='Definition of supplementary angles',DC='Definition of complementary angles',DK='Definition of congruent angles',SUB='Substitution property',SUBT='Subtraction property of equality',CA='Corresponding Angles Postulate',AI='Alternate Interior Angles Theorem',AE='Alternate Exterior Angles Theorem',SSI='Same-Side Interior Angles Theorem',SSE='Same-Side Exterior Angles Theorem',TR='Transitive property of congruence',DIV='Division property of equality',ADD='Addition property of equality',SIM='Simplify (combine like terms)',SYM='Symmetric property of equality';
+const ALLR=[VA,LP,DS,DC,DK,SUB,SUBT,CA,AI,AE,SSI,SSE,TR,DIV,ADD,'Converse of the Corresponding Angles Postulate','Converse of the Alternate Interior Angles Theorem','Reflexive property','Definition of a linear pair','Definition of angle bisector'];
+const S=(s,r,d)=>({s,r,d});
+const par=(lab,hl,o={})=>({t:'par',lab,hl,...o});
+const num={1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8'};
+const SETS=[
+{name:'Set 1: Concrete, few steps',P:[
+{t:'Linear Pair',p:'∠A and ∠B are a linear pair, and m∠A = 110°. Prove m∠B = 70°.',dia:[{t:'lp',al:70,lab:{l:'A',r:'B'}}],st:[S('∠A and ∠B are a linear pair; m∠A = 110°',G,[]),S('∠A and ∠B are supplementary',LP,[0]),S('m∠A + m∠B = 180°',DS,[1]),S('110° + m∠B = 180°',SUB,[0,2]),S('m∠B = 70°',SUBT,[3])]},
+{t:'Vertical Angles',p:'∠1 and ∠3 are vertical angles, and m∠1 = 45°. Prove m∠3 = 45°.',dia:[{t:'x',lab:{l:'1',r:'3'}}],st:[S('∠1 and ∠3 are vertical angles; m∠1 = 45°',G,[]),S('∠1 ≅ ∠3',VA,[0]),S('m∠1 = m∠3',DK,[1]),S('m∠3 = 45°',SUB,[0,2])]},
+{t:'Complementary Angles',p:'∠P and ∠Q are complementary, and m∠P = 28°. Prove m∠Q = 62°.',dia:[{t:'comp',lab:{lo:'P',hi:'Q'}}],st:[S('∠P and ∠Q are complementary; m∠P = 28°',G,[]),S('m∠P + m∠Q = 90°',DC,[0]),S('28° + m∠Q = 90°',SUB,[0,1]),S('m∠Q = 62°',SUBT,[2])]},
+{t:'Corresponding Angles',p:'Lines l ∥ m are cut by transversal t. ∠1 and ∠5 are corresponding angles, and m∠1 = 115°. Prove m∠5 = 115°.',dia:[par(num,['1','5'])],st:[S('l ∥ m; ∠1 and ∠5 are corresponding angles; m∠1 = 115°',G,[]),S('∠1 ≅ ∠5',CA,[0]),S('m∠1 = m∠5',DK,[1]),S('m∠5 = 115°',SUB,[0,2])]},
+{t:'Alternate Interior Angles',p:'Lines l ∥ m are cut by transversal t. ∠3 and ∠6 are alternate interior angles, and m∠3 = 62°. Prove m∠6 = 62°.',dia:[par(num,['3','6'])],st:[S('l ∥ m; ∠3 and ∠6 are alternate interior angles; m∠3 = 62°',G,[]),S('∠3 ≅ ∠6',AI,[0]),S('m∠3 = m∠6',DK,[1]),S('m∠6 = 62°',SUB,[0,2])]},
+{t:'Same-Side Interior Angles',p:'Lines l ∥ m are cut by transversal t. ∠4 and ∠6 are same-side interior angles, and m∠4 = 108°. Prove m∠6 = 72°.',dia:[par(num,['4','6'])],st:[S('l ∥ m; ∠4 and ∠6 are same-side interior angles; m∠4 = 108°',G,[]),S('∠4 and ∠6 are supplementary',SSI,[0]),S('m∠4 + m∠6 = 180°',DS,[1]),S('108° + m∠6 = 180°',SUB,[0,2]),S('m∠6 = 72°',SUBT,[3])]}]},
+{name:'Set 2: Abstract, few steps',P:[
+{t:'Vertical Angles + Transitive',p:'∠a and ∠b are vertical angles, and ∠b ≅ ∠c. Prove ∠a ≅ ∠c.',dia:[{t:'x',lab:{l:'a',r:'b'}},{t:'ang',lab:'c'}],st:[S('∠a and ∠b are vertical angles; ∠b ≅ ∠c',G,[]),S('∠a ≅ ∠b',VA,[0]),S('∠a ≅ ∠c',TR,[0,1])]},
+{t:'Alternate Exterior Angles',p:'Lines p ∥ q are cut by transversal t, and ∠a and ∠b are alternate exterior angles. Prove m∠a = m∠b.',dia:[par({1:'a',8:'b'},['a','b'],{n:['p','q']})],st:[S('p ∥ q; ∠a and ∠b are alternate exterior angles',G,[]),S('∠a ≅ ∠b',AE,[0]),S('m∠a = m∠b',DK,[1])]},
+{t:'Same-Side Exterior Angles',p:'Lines p ∥ q are cut by transversal t, and ∠c and ∠d are same-side exterior angles. Prove m∠c + m∠d = 180°.',dia:[par({1:'c',7:'d'},['c','d'],{n:['p','q']})],st:[S('p ∥ q; ∠c and ∠d are same-side exterior angles',G,[]),S('∠c and ∠d are supplementary',SSE,[0]),S('m∠c + m∠d = 180°',DS,[1])]},
+{t:'Corresponding + Vertical',p:'Lines p ∥ q are cut by transversal t. ∠a and ∠b are corresponding angles, and ∠b and ∠c are vertical angles. Prove ∠a ≅ ∠c.',dia:[par({1:'a',5:'b',8:'c'},['a','b','c'],{n:['p','q']})],st:[S('p ∥ q; ∠a and ∠b are corresponding angles; ∠b and ∠c are vertical angles',G,[]),S('∠a ≅ ∠b',CA,[0]),S('∠b ≅ ∠c',VA,[0]),S('∠a ≅ ∠c',TR,[1,2])]},
+{t:'Linear Pair + Alternate Interior',p:'Lines p ∥ q are cut by transversal t. ∠a and ∠b are a linear pair, and ∠b and ∠c are alternate interior angles. Prove ∠a and ∠c are supplementary.',dia:[par({1:'a',3:'b',6:'c'},['a','b','c'],{n:['p','q']})],st:[S('p ∥ q; ∠a and ∠b are a linear pair; ∠b and ∠c are alternate interior angles',G,[]),S('∠a and ∠b are supplementary',LP,[0]),S('m∠a + m∠b = 180°',DS,[1]),S('∠b ≅ ∠c',AI,[0]),S('m∠b = m∠c',DK,[3]),S('m∠a + m∠c = 180°',SUB,[2,4]),S('∠a and ∠c are supplementary',DS,[5])]},
+{t:'Proving Lines Parallel',p:'Lines p and q are cut by transversal t. ∠a and ∠b are alternate interior angles, and m∠a = m∠b. Prove p ∥ q.',dia:[par({4:'a',5:'b'},['a','b'],{n:['p','q'],noArrows:1})],st:[S('∠a and ∠b are alternate interior angles; m∠a = m∠b',G,[]),S('∠a ≅ ∠b',DK,[0]),S('p ∥ q','Converse of the Alternate Interior Angles Theorem',[0,1])]}]},
+{name:'Set 3: Concrete, multistep',P:[
+{t:'Vertical → Corresponding',p:'Lines l ∥ m are cut by transversal t. ∠1 and ∠4 are vertical angles, ∠4 and ∠8 are corresponding angles, and m∠1 = 120°. Prove m∠8 = 120°.',dia:[par(num,['1','4','8'])],st:[S('l ∥ m; ∠1 and ∠4 are vertical angles; ∠4 and ∠8 are corresponding angles; m∠1 = 120°',G,[]),S('∠1 ≅ ∠4',VA,[0]),S('m∠1 = m∠4',DK,[1]),S('m∠4 = 120°',SUB,[0,2]),S('∠4 ≅ ∠8',CA,[0]),S('m∠4 = m∠8',DK,[4]),S('m∠8 = 120°',SUB,[3,5])]},
+{t:'Linear Pair → Corresponding',p:'Lines l ∥ m are cut by transversal t. ∠1 and ∠2 are a linear pair, ∠2 and ∠6 are corresponding angles, and m∠1 = 65°. Prove m∠6 = 115°.',dia:[par(num,['1','2','6'])],st:[S('l ∥ m; ∠1 and ∠2 are a linear pair; ∠2 and ∠6 are corresponding angles; m∠1 = 65°',G,[]),S('∠1 and ∠2 are supplementary',LP,[0]),S('m∠1 + m∠2 = 180°',DS,[1]),S('65° + m∠2 = 180°',SUB,[0,2]),S('m∠2 = 115°',SUBT,[3]),S('∠2 ≅ ∠6',CA,[0]),S('m∠2 = m∠6',DK,[5]),S('m∠6 = 115°',SUB,[4,6])]},
+{t:'Alternate Interior → Vertical',p:'Lines l ∥ m are cut by transversal t. ∠3 and ∠6 are alternate interior angles, ∠6 and ∠7 are vertical angles, and m∠3 = 48°. Prove m∠7 = 48°.',dia:[par(num,['3','6','7'])],st:[S('l ∥ m; ∠3 and ∠6 are alternate interior angles; ∠6 and ∠7 are vertical angles; m∠3 = 48°',G,[]),S('∠3 ≅ ∠6',AI,[0]),S('∠6 ≅ ∠7',VA,[0]),S('∠3 ≅ ∠7',TR,[1,2]),S('m∠3 = m∠7',DK,[3]),S('m∠7 = 48°',SUB,[0,4])]},
+{t:'Complementary → Vertical',p:'∠P and ∠Q are complementary, ∠Q and ∠R are vertical angles, and m∠P = 34°. Prove m∠R = 56°.',dia:[{t:'ang',lab:'P',deg:34},{t:'x',lab:{l:'Q',r:'R'}}],st:[S('∠P and ∠Q are complementary; ∠Q and ∠R are vertical angles; m∠P = 34°',G,[]),S('m∠P + m∠Q = 90°',DC,[0]),S('34° + m∠Q = 90°',SUB,[0,1]),S('m∠Q = 56°',SUBT,[2]),S('∠Q ≅ ∠R',VA,[0]),S('m∠Q = m∠R',DK,[4]),S('m∠R = 56°',SUB,[3,5])]},
+{t:'Alternate Exterior with Algebra',p:'Lines l ∥ m are cut by transversal t. ∠2 and ∠7 are alternate exterior angles, m∠2 = (3x + 10)°, and m∠7 = (5x − 30)°. Prove x = 20.',dia:[par(num,['2','7'])],st:[S('l ∥ m; ∠2 and ∠7 are alternate exterior angles; m∠2 = (3x + 10)°; m∠7 = (5x − 30)°',G,[]),S('∠2 ≅ ∠7',AE,[0]),S('m∠2 = m∠7',DK,[1]),S('3x + 10 = 5x − 30',SUB,[0,2]),S('10 = 2x − 30',SUBT,[3]),S('40 = 2x',ADD,[4]),S('20 = x',DIV,[5]),S('x = 20',SYM,[6])]},
+{t:'Same-Side Interior with Algebra',p:'Lines l ∥ m are cut by transversal t. ∠4 and ∠6 are same-side interior angles, m∠4 = (2x)°, and m∠6 = (x + 30)°. Prove x = 50.',dia:[par(num,['4','6'])],st:[S('l ∥ m; ∠4 and ∠6 are same-side interior angles; m∠4 = (2x)°; m∠6 = (x + 30)°',G,[]),S('∠4 and ∠6 are supplementary',SSI,[0]),S('m∠4 + m∠6 = 180°',DS,[1]),S('2x + x + 30 = 180',SUB,[0,2]),S('3x + 30 = 180',SIM,[3]),S('3x = 150',SUBT,[4]),S('x = 50',DIV,[5])]}]},
+{name:'Set 4: Abstract, multistep',P:[
+{t:'Alt. Interior → Vertical → Linear Pair',p:'Lines p ∥ q are cut by transversal t. ∠a and ∠b are alternate interior angles, ∠b and ∠c are vertical angles, and ∠c and ∠d are a linear pair. Prove ∠a and ∠d are supplementary.',dia:[par({3:'a',6:'b',7:'c',8:'d'},['a','b','c','d'],{n:['p','q']})],st:[S('p ∥ q; ∠a and ∠b are alternate interior angles; ∠b and ∠c are vertical angles; ∠c and ∠d are a linear pair',G,[]),S('∠a ≅ ∠b',AI,[0]),S('∠b ≅ ∠c',VA,[0]),S('∠a ≅ ∠c',TR,[1,2]),S('m∠a = m∠c',DK,[3]),S('∠c and ∠d are supplementary',LP,[0]),S('m∠c + m∠d = 180°',DS,[5]),S('m∠a + m∠d = 180°',SUB,[4,6]),S('∠a and ∠d are supplementary',DS,[7])]},
+{t:'Two Linear Pairs',p:'∠a and ∠b are a linear pair, ∠c and ∠d are a linear pair, and ∠a ≅ ∠c. Prove ∠b ≅ ∠d.',dia:[{t:'lp',al:60,lab:{l:'a',r:'b'}},{t:'lp',al:60,lab:{l:'c',r:'d'}}],st:[S('∠a and ∠b are a linear pair; ∠c and ∠d are a linear pair; ∠a ≅ ∠c',G,[]),S('∠a and ∠b are supplementary; ∠c and ∠d are supplementary',LP,[0]),S('m∠a + m∠b = 180°; m∠c + m∠d = 180°',DS,[1]),S('m∠a + m∠b = m∠c + m∠d',SUB,[2]),S('m∠a = m∠c',DK,[0]),S('m∠a + m∠b = m∠a + m∠d',SUB,[3,4]),S('m∠b = m∠d',SUBT,[5]),S('∠b ≅ ∠d',DK,[6])]},
+{t:'Congruent Linear Pair',p:'∠a and ∠b are a linear pair, and ∠a ≅ ∠b. Prove m∠a = 90°.',dia:[{t:'lp',al:90,lab:{l:'a',r:'b'}}],st:[S('∠a and ∠b are a linear pair; ∠a ≅ ∠b',G,[]),S('∠a and ∠b are supplementary',LP,[0]),S('m∠a + m∠b = 180°',DS,[1]),S('m∠a = m∠b',DK,[0]),S('m∠a + m∠a = 180°',SUB,[2,3]),S('2(m∠a) = 180°',SIM,[4]),S('m∠a = 90°',DIV,[5])]},
+{t:'Corresponding → Linear Pair',p:'Lines p ∥ q are cut by transversal t. ∠a and ∠b are corresponding angles, and ∠b and ∠c are a linear pair. Prove m∠a + m∠c = 180°.',dia:[par({1:'a',5:'b',6:'c'},['a','b','c'],{n:['p','q']})],st:[S('p ∥ q; ∠a and ∠b are corresponding angles; ∠b and ∠c are a linear pair',G,[]),S('∠a ≅ ∠b',CA,[0]),S('m∠a = m∠b',DK,[1]),S('∠b and ∠c are supplementary',LP,[0]),S('m∠b + m∠c = 180°',DS,[3]),S('m∠a + m∠c = 180°',SUB,[2,4])]},
+{t:'Parallel Lines with Vertical Angles',p:'Lines p and q are cut by transversal t. ∠a and ∠b are corresponding angles, ∠b and ∠c are vertical angles, and ∠a ≅ ∠c. Prove p ∥ q.',dia:[par({1:'a',5:'b',8:'c'},['a','b','c'],{n:['p','q'],noArrows:1})],st:[S('∠a and ∠b are corresponding angles; ∠b and ∠c are vertical angles; ∠a ≅ ∠c',G,[]),S('∠b ≅ ∠c',VA,[0]),S('∠c ≅ ∠b','Symmetric property of congruence',[1]),S('∠a ≅ ∠b',TR,[0,2]),S('p ∥ q','Converse of the Corresponding Angles Postulate',[0,3])]},
+{t:'Parallel Lines with a Linear Pair',p:'Lines p and q are cut by transversal t. ∠a and ∠b are same-side interior angles, ∠b and ∠c are a linear pair, and ∠a ≅ ∠c. Prove p ∥ q.',dia:[par({3:'a',5:'b',6:'c'},['a','b','c'],{n:['p','q'],noArrows:1})],st:[S('∠a and ∠b are same-side interior angles; ∠b and ∠c are a linear pair; ∠a ≅ ∠c',G,[]),S('∠b and ∠c are supplementary',LP,[0]),S('m∠b + m∠c = 180°',DS,[1]),S('m∠a = m∠c',DK,[0]),S('m∠b + m∠a = 180°',SUB,[2,3]),S('∠a and ∠b are supplementary',DS,[4]),S('p ∥ q','Converse of the Same-Side Interior Angles Theorem',[0,5])]}]}];
+const MODES=[['easy','Easy','Every other row is filled in for you.'],['medium','Medium','The Given and the final statement are filled in.'],['hard','Hard','Only the Given is filled in, and the bank has extra reasons that don’t belong.']];
+const COLS=['var(--a1)','var(--a2)','var(--a3)','var(--a4)'];
+let set=0,pi=0,mode='medium',rows=[],sel=null,checked=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('proofsDone')||'{}')}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('proofsAt')||'null');if(s){set=s[0];pi=s[1];mode=s[2]}}catch(e){}
+const key=()=>set+'-'+pi+'-'+mode;
+const save=()=>{try{localStorage.setItem('proofsDone',JSON.stringify(done));localStorage.setItem('proofsAt',JSON.stringify([set,pi,mode]))}catch(e){}};
+/* ---------- diagrams ---------- */
+const pt=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+function wedge(cx,cy,a1,a2,label,ci,hl){
+ const w=a2-a1,m=(a1+a2)/2,rr=w<75?36:26,[lx,ly]=pt(cx,cy,rr,m);
+ let o='';
+ if(hl){const r=w<75?24:18,[x1,y1]=pt(cx,cy,r,a1),[x2,y2]=pt(cx,cy,r,a2);
+  o+=`<path d="M${cx},${cy}L${x1.toFixed(1)},${y1.toFixed(1)}A${r},${r} 0 ${w>180?1:0} 0 ${x2.toFixed(1)},${y2.toFixed(1)}Z" fill="${COLS[ci%4]}" fill-opacity=".35" stroke="${COLS[ci%4]}" stroke-width="1.5"/>`;}
+ o+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="${hl?16:13}" font-weight="${hl?700:400}" fill="${hl?COLS[ci%4]:'var(--mute)'}">${esc(label)}</text>`;
+ return o;}
+const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
+const T=(x,y,s,i)=>`<text x="${x}" y="${y}" font-size="15" font-style="italic" fill="var(--mute)">${s}</text>`;
+function drawPar(c,ox,order){
+ const th=63,y1=60,y2=160,x1=ox+175,x2=x1-(y2-y1)/Math.tan(th*Math.PI/180),nm=c.n||['l','m'];
+ let o=L(ox+20,y1,ox+300,y1)+L(ox+20,y2,ox+300,y2);
+ const [tx1,ty1]=pt(x1,y1,55,th),[tx2,ty2]=pt(x2,y2,55,th+180);o+=L(tx1.toFixed(1),ty1.toFixed(1),tx2.toFixed(1),ty2.toFixed(1));
+ if(!c.noArrows)for(const y of[y1,y2])o+=`<path d="M${ox+62},${y-6}l9,6l-9,6" fill="none" stroke="currentColor" stroke-width="2"/>`;
+ o+=T(ox+304,y1+5,nm[0])+T(ox+304,y2+5,nm[1])+T((tx1+6).toFixed(0),(ty1+4).toFixed(0),'t');
+ const W=[[th,180],[0,th],[180,180+th],[180+th,360]];
+ [[x1,y1,0],[x2,y2,4]].forEach(([cx,cy,b])=>W.forEach(([a1,a2],i)=>{const lab=c.lab[b+i+1];if(lab){const h=c.hl.includes(lab);o+=wedge(cx,cy,a1,a2,lab,h?order(lab):0,h)}}));
+ return[o,330];}
+function drawX(c,ox,order){
+ const cx=ox+110,cy=110;let o='';
+ for(const a of[25,115]){const[p1x,p1y]=pt(cx,cy,85,a),[p2x,p2y]=pt(cx,cy,85,a+180);o+=L(p1x.toFixed(1),p1y.toFixed(1),p2x.toFixed(1),p2y.toFixed(1))}
+ const W={r:[-65,25],u:[25,115],l:[115,205],d:[205,295]};
+ for(const k in c.lab)o+=wedge(cx,cy,W[k][0],W[k][1],c.lab[k],order(c.lab[k]),1);
+ return[o,220];}
+function drawLP(c,ox,order){
+ const cx=ox+110,cy=140;let o=L(ox+15,cy,ox+205,cy);const[rx,ry]=pt(cx,cy,95,c.al);o+=L(cx,cy,rx.toFixed(1),ry.toFixed(1));
+ if(c.al==90)o+=`<path d="M${cx},${cy-12}h12v12" fill="none" stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 2"/>`;
+ o+=wedge(cx,cy,c.al,180,c.lab.l,order(c.lab.l),1)+wedge(cx,cy,0,c.al,c.lab.r,order(c.lab.r),1);return[o,220];}
+function drawComp(c,ox,order){
+ const cx=ox+40,cy=170;let o=L(cx,cy,cx+170,cy)+L(cx,cy,cx,cy-150);const[rx,ry]=pt(cx,cy,160,30);o+=L(cx,cy,rx.toFixed(1),ry.toFixed(1));
+ o+=`<path d="M${cx},${cy-14}h14v14" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+ o+=wedge(cx,cy,0,30,c.lab.lo,order(c.lab.lo),1)+wedge(cx,cy,30,90,c.lab.hi,order(c.lab.hi),1);return[o,220];}
+function drawAng(c,ox,order){
+ const cx=ox+20,cy=150,d=c.deg||50;let o=L(cx,cy,cx+120,cy);const[rx,ry]=pt(cx,cy,120,d);o+=L(cx,cy,rx.toFixed(1),ry.toFixed(1));
+ o+=wedge(cx,cy,0,d,c.lab,order(c.lab),1);return[o,150];}
+function diagram(P){
+ const seen=[];const order=l=>{let i=seen.indexOf(l);if(i<0){seen.push(l);i=seen.length-1}return i};
+ let x=0,body='';
+ for(const c of P.dia){const f={par:drawPar,x:drawX,lp:drawLP,comp:drawComp,ang:drawAng}[c.t];const[o,w]=f(c,x,order);body+=o;x+=w+10}
+ return `<svg class="dia" viewBox="0 0 ${x} 225" role="img" aria-label="Diagram for this proof" style="color:var(--ink)" font-family="Lexend,system-ui,sans-serif">${body}</svg>`;}
+/* ---------- building ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+ const P=SETS[set].P[pi],n=P.st.length;checked=false;sel=null;
+ rows=P.st.map(()=>({s:null,r:null,ls:false,lr:false}));
+ const lock=(i,both=true)=>{rows[i].s=i;rows[i].ls=true;if(both){rows[i].r=P.st[i].r;rows[i].lr=true}};
+ lock(0);
+ if(mode=='easy')for(let i=2;i<n;i+=2)lock(i);
+ if(mode=='medium')lock(n-1,false);
+ const st=[],rs=[];
+ P.st.forEach((x,i)=>{if(!rows[i].ls)st.push({k:'s',v:i});if(!rows[i].lr)rs.push({k:'r',v:x.r})});
+ if(mode=='hard'){const used=new Set(P.st.map(x=>x.r));shuffle(ALLR.filter(r=>!used.has(r))).slice(0,2).forEach(r=>rs.push({k:'r',v:r}))}
+ bank={s:shuffle(st),r:shuffle(rs)};render();}
+let bank={s:[],r:[]};
+const txt=c=>c.k=='s'?SETS[set].P[pi].st[c.v].s:c.v;
+function render(){
+ const P=SETS[set].P[pi];
+ $('sets').innerHTML=SETS.map((s,i)=>`<button aria-pressed="${i==set}" data-set="${i}">${esc(s.name)}</button>`).join('');
+ $('nums').innerHTML=SETS[set].P.map((p,i)=>`<button aria-pressed="${i==pi}" class="${done[set+'-'+i+'-'+mode]?'done':''}" data-num="${i}" title="${esc(p.t)}">${i+1}</button>`).join('');
+ $('modes').innerHTML=MODES.map(m=>`<button aria-pressed="${m[0]==mode}" data-mode="${m[0]}">${m[1]}</button>`).join('');
+ $('mhelp').textContent=MODES.find(m=>m[0]==mode)[2];
+ $('ptitle').textContent=`Proof ${pi+1}: ${P.t}`;
+ const cut=P.p.lastIndexOf(' Prove ');
+ $('prompt').innerHTML=esc(P.p.slice(0,cut))+' <b>'+esc(P.p.slice(cut+1))+'</b>';
+ $('dia').innerHTML=diagram(P);
+ renderRows();renderBank();}
+function renderRows(res){
+ const P=SETS[set].P[pi];
+ $('rows').innerHTML=rows.map((r,i)=>{
+  const cls=res?(res[i]?'no':'ok'):'';
+  const sc=r.s==null?'':esc(P.st[r.s].s),rc=r.r==null?'':esc(r.r);
+  return `<tr class="${cls}"><td class="n">${i+1}</td><td><div tabindex="${r.ls?-1:0}" role="button" class="slot ${r.s!=null?'filled':''} ${r.ls?'locked':''}" data-row="${i}" data-col="s">${sc}</div>${res&&res[i]?`<div class="why">${esc(res[i])}</div>`:''}</td><td><div tabindex="${r.lr?-1:0}" role="button" class="slot ${r.r!=null?'filled':''} ${r.lr?'locked':''}" data-row="${i}" data-col="r">${rc}</div></td></tr>`}).join('');}
+function renderBank(){
+ for(const k of['s','r'])$(k=='s'?'pst':'prs').innerHTML=bank[k].map((c,i)=>`<button class="chip ${k=='s'?'st':'rs'} ${sel&&sel.k==k&&sel.i==i?'sel':''}" data-k="${k}" data-i="${i}">${esc(txt(c))}</button>`).join('')||'<span style="color:var(--mute);font-size:14px;padding:8px">All placed</span>';}
+/* ---------- moving cards ---------- */
+function place(k,i,row){
+ const r=rows[row],c=bank[k][i],fld=k;
+ if(r['l'+fld])return;
+ const val=k=='s'?c.v:c.v,old=r[fld];
+ bank[k].splice(i,1);
+ if(old!=null)bank[k].push({k,v:old});
+ r[fld]=val;sel=null;clearCheck();renderRows();renderBank();}
+function unplace(row,col){
+ const r=rows[row];if(r['l'+col]||r[col]==null)return;
+ bank[col].push({k:col,v:r[col]});r[col]=null;clearCheck();renderRows();renderBank();}
+function clearCheck(){if(checked){checked=false;$('msg').className='msg'}}
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+ const ch=e.target.closest('.chip');if(!ch)return;
+ drag={k:ch.dataset.k,i:+ch.dataset.i,x:e.clientX,y:e.clientY,el:ch,g:null};});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){const g=drag.el.cloneNode(true);g.classList.add('ghost');g.style.width=drag.el.offsetWidth+'px';document.body.appendChild(g);drag.g=g;}
+ if(drag.g){drag.g.style.left=(e.clientX-20)+'px';drag.g.style.top=(e.clientY-20)+'px';
+  document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
+  const t=document.elementFromPoint(e.clientX,e.clientY),s=t&&t.closest('.slot');if(s&&s.dataset.col==drag.k&&!s.classList.contains('locked'))s.classList.add('hot');}});
+document.addEventListener('pointerup',e=>{
+ if(!drag)return;const d=drag;drag=null;
+ if(d.g){d.g.remove();document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
+  const t=document.elementFromPoint(e.clientX,e.clientY),s=t&&t.closest('.slot');
+  if(s&&s.dataset.col==d.k)place(d.k,d.i,+s.dataset.row);}
+ else{sel=(sel&&sel.k==d.k&&sel.i==d.i)?null:{k:d.k,i:d.i};renderBank();}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-set],button[data-num],button[data-mode]');
+ if(b){if(b.dataset.set!=null){set=+b.dataset.set;pi=0}if(b.dataset.num!=null)pi=+b.dataset.num;if(b.dataset.mode)mode=b.dataset.mode;save();$('msg').className='msg';build();return}
+ const s=e.target.closest('.slot');if(!s||s.classList.contains('locked'))return;
+ const row=+s.dataset.row,col=s.dataset.col;
+ if(sel&&sel.k==col)place(col,sel.i,row);else if(rows[row][col]!=null)unplace(row,col);});
+document.addEventListener('keydown',e=>{const ch=e.target.closest&&e.target.closest('.chip');if(ch&&(e.key=='Enter'||e.key==' ')){e.preventDefault();sel={k:ch.dataset.k,i:+ch.dataset.i};renderBank();}
+ const sl=e.target.closest&&e.target.closest('.slot');if(sl&&(e.key=='Enter'||e.key==' ')){e.preventDefault();sl.click();}});
+/* ---------- checking (order only needs each step's support above it) ---------- */
+$('check').onclick=()=>{
+ const P=SETS[set].P[pi],n=rows.length,res=[];let bad=0,empty=0;
+ const pos={};rows.forEach((r,i)=>{if(r.s!=null)pos[r.s]=i});
+ rows.forEach((r,i)=>{
+  let m='';
+  if(r.s==null||r.r==null){m='Fill in both boxes.';empty++}
+  else if(P.st[r.s].r!==r.r)m='That reason doesn’t justify this statement.';
+  else{const miss=P.st[r.s].d.filter(d=>!(d in pos)||pos[d]>=i);if(miss.length)m='This step uses something that hasn’t been shown yet. Move it lower, or move what it needs higher.';
+   else if(i==n-1&&r.s!==n-1)m='The last line should be what you are proving.';}
+  if(m)bad++;res.push(m);});
+ checked=true;renderRows(res);
+ const msg=$('msg');
+ if(!bad){done[key()]=1;save();msg.className='msg good';msg.textContent='Proof complete! Every step is supported by the lines above it.';
+  $('nums').querySelector(`[data-num="${pi}"]`).classList.add('done');}
+ else{msg.className='msg bad';msg.textContent=empty?`${empty} row${empty>1?'s still need':' still needs'} cards. ${bad-empty?`${bad-empty} other row${bad-empty>1?'s need':' needs'} fixing.`:''}`:`${bad} row${bad>1?'s need':' needs'} fixing. Look at the red rows.`;}};
+$('reset').onclick=()=>{$('msg').className='msg';build()};
+$('next').onclick=()=>{pi++;if(pi>=SETS[set].P.length){pi=0;set=(set+1)%SETS.length}save();$('msg').className='msg';build();window.scrollTo({top:0,behavior:'smooth'})};
+build();
+}
+</script>
+</body>
+</html>
